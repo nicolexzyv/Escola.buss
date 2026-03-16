@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola.buss - Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Left Side - Branding -->
+        <div class="login-left">
+            <div class="branding">
+                <div class="logo-large">🚌</div>
+                <h1>Escola.buss</h1>
+                <p>Rastreamento de Ônibus Escolares</p>
+                <p class="subtitle">Almirante Tamandaré - PR</p>
+            </div>
+            <div class="features">
+                <div class="feature-item">
+                    <span class="feature-icon">🗺️</span>
+                    <span>Rastreamento em Tempo Real</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">📱</span>
+                    <span>Acompanhe de Qualquer Lugar</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🔔</span>
+                    <span>Notificações Instantâneas</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">📞</span>
+                    <span>Contato com Motorista</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="login-right">
+            <div class="login-form">
+                <h2>Bem-vindo de Volta</h2>
+                <p class="login-subtitle">Acesse sua conta para rastrear os ônibus</p>
+
+                <!-- Social Login Buttons -->
+                <div class="social-login">
+                    <button class="social-button google" id="googleLoginBtn">
+                        <span class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="10"/><path d="M12 6v12M6 12h12"/>
+                            </svg>
+                        </span>
+                        <span>Entrar com Google</span>
+                    </button>
+
+                    <button class="social-button facebook" id="facebookLoginBtn">
+                        <span class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M18 2h-3a6 6 0 0 0-6 6v4h-2v4h2v8h4v-8h3l1-4h-4V8a2 2 0 0 1 2-2h1z"/>
+                            </svg>
+                        </span>
+                        <span>Entrar com Facebook</span>
+                    </button>
+                </div>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span>ou</span>
+                </div>
+
+                <!-- Email Login Form -->
+                <form id="emailLoginForm" onsubmit="handleEmailLogin(event)">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            placeholder="seu.email@example.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="••••••••"
+                            required
+                        >
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            👁️
+                        </button>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Lembrar-me</label>
+                    </div>
+
+                    <button type="submit" class="login-button">Entrar</button>
+                </form>
+
+                <!-- Footer Links -->
+                <div class="login-footer">
+                    <p>Não tem conta? <button type="button" class="link-button" id="signupBtn">Criar conta</button></p>
+                    <button type="button" class="link-button" id="forgotPasswordBtn">Esqueci minha senha</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content signup-modal">
+            <button class="modal-close" id="closeSignup">&times;</button>
+            
+            <h2>Criar Conta</h2>
+            
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label for="signupName">Nome Completo</label>
+                    <input 
+                        type="text" 
+                        id="signupName" 
+                        placeholder="Seu nome"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input 
+                        type="email" 
+                        id="signupEmail" 
+                        placeholder="seu.email@example.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Senha</label>
+                    <input 
+                        type="password" 
+                        id="signupPassword" 
+                        placeholder="Mínimo 6 caracteres"
+                        required
+                        minlength="6"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirmar Senha</label>
+                    <input 
+                        type="password" 
+                        id="signupConfirmPassword" 
+                        placeholder="Repita a senha"
+                        required
+                    >
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <label for="agreeTerms">Concordo com os <button type="button" class="link-button">termos e condições</button></label>
+                </div>
+
+                <button type="submit" class="login-button">Criar Conta</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content forgot-modal">
+            <button class="modal-close" id="closeForgot">&times;</button>
+            
+            <h2>Recuperar Senha</h2>
+            <p>Digite seu email para receber um link de recuperação</p>
+            
+            <form id="forgotForm" onsubmit="handleForgotPassword(event)">
+                <div class="form-group">
+                    <label for="forgotEmail">Email</label>
+                    <input 
+                        type="email" 
+                        id="forgotEmail" 
+                        placeholder="seu.email@example.com"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-button">Enviar Link</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <span id="successText"></span>
+        <button class="success-close" onclick="closeSuccessMessage()">✕</button>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message" id="errorMessage">
+        <span id="errorText"></span>
+        <button class="error-close" onclick="closeErrorMessage()">✕</button>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-login" id="loadingLogin">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

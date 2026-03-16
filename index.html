@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola.buss - Rastreamento de Ônibus Escolares</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🚌</span>
+                    <span class="logo-text">Escola.buss</span>
+                </div>
+                <div class="header-actions">
+                    <div class="notification-badge" id="notificationBadge">2</div>
+                    <button class="user-menu-button" id="userMenuBtn">👤</button>
+                </div>
+            </div>
+            
+            <!-- User Menu Dropdown -->
+            <div class="user-menu" id="userMenu">
+                <div class="user-menu-header">
+                    <span class="user-avatar">👤</span>
+                    <div class="user-info">
+                        <p class="user-name">Usuário</p>
+                        <p class="user-email">email@user.com</p>
+                    </div>
+                </div>
+                <div class="user-menu-divider"></div>
+                <a href="#" class="user-menu-item" data-action="profile">
+                    <span>⚙️</span>
+                    <span>Perfil</span>
+                </a>
+                <a href="#" class="user-menu-item" data-action="settings">
+                    <span>🔧</span>
+                    <span>Configurações</span>
+                </a>
+                <a href="#" class="user-menu-item" data-action="help">
+                    <span>❓</span>
+                    <span>Ajuda</span>
+                </a>
+                <div class="user-menu-divider"></div>
+                <a href="#" class="user-menu-item logout-btn" data-action="logout">
+                    <span>🔓</span>
+                    <span>Sair</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Mapa Tab -->
+            <div class="tab-content active" id="mapTab">
+                <div class="map-container">
+                    <!-- Search Bar -->
+                    <div class="search-bar-wrapper">
+                        <div class="search-bar">
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                class="search-input" 
+                                placeholder="🔍 Buscar ônibus, rota ou motorista..."
+                            >
+                            <button class="search-clear" id="searchClear">✕</button>
+                        </div>
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+
+                    <!-- Filter Chips -->
+                    <div class="filter-bar">
+                        <button class="filter-chip active" data-filter="todos">Todos</button>
+                        <button class="filter-chip" data-filter="em trânsito">Em Trânsito</button>
+                        <button class="filter-chip" data-filter="parado">Parado</button>
+                        <button class="filter-chip" id="toggleSchoolsBtn" data-filter="escolas">
+                            <span>🎓</span> Escolas
+                        </button>
+                    </div>
+
+                    <!-- Legenda de Escolas -->
+                    <div class="schools-legend" id="schoolsLegend">
+                        <div class="legend-header">
+                            <h3>Escolas de Almirante Tamandaré</h3>
+                            <button class="legend-close" id="closeLegend">✕</button>
+                        </div>
+                        <div class="legend-content" id="schoolsListLegend"></div>
+                    </div>
+
+                    <!-- Mapa Leaflet -->
+                    <div id="map" class="map"></div>
+
+                    <!-- Zoom Controls -->
+                    <div class="map-controls zoom-controls">
+                        <button class="control-button" id="zoomIn" title="Ampliar">+</button>
+                        <button class="control-button" id="zoomOut" title="Reduzir">−</button>
+                    </div>
+
+                    <!-- Center Button -->
+                    <button class="map-controls center-button" id="centerMap" title="Localização">📍</button>
+
+                    <!-- Bottom Sheet - Bus Details -->
+                    <div class="bottom-sheet" id="busBottomSheet">
+                        <div class="bottom-sheet-handle"></div>
+                        
+                        <div class="bottom-sheet-header">
+                            <div class="bottom-sheet-title">
+                                <h2 id="sheetBusName"></h2>
+                                <span class="status-badge" id="sheetStatusBadge"></span>
+                            </div>
+                            <button class="close-button" id="closeBusSheet">✕</button>
+                        </div>
+
+                        <p class="bottom-sheet-route" id="sheetBusRoute"></p>
+
+                        <div class="bottom-sheet-content">
+                            <div class="info-grid">
+                                <div class="info-grid-item">
+                                    <span class="grid-label">Motorista</span>
+                                    <span class="grid-value" id="sheetDriver"></span>
+                                </div>
+                                <div class="info-grid-item">
+                                    <span class="grid-label">Passageiros</span>
+                                    <span class="grid-value" id="sheetPassengers"></span>
+                                </div>
+                            </div>
+
+                            <div class="progress-container">
+                                <div class="progress-bar-background">
+                                    <div class="progress-bar" id="sheetProgressBar"></div>
+                                </div>
+                                <span class="progress-text" id="sheetProgressText"></span>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="action-button" id="detailsButton">
+                                    <span>📋</span>
+                                    <span>Detalhes</span>
+                                </button>
+                                <button class="action-button" id="routeButton">
+                                    <span>🧭</span>
+                                    <span>Rota</span>
+                                </button>
+                                <button class="action-button" id="shareButton">
+                                    <span>📤</span>
+                                    <span>Compartilhar</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista Tab -->
+            <div class="tab-content" id="listTab">
+                <div class="list-container">
+                    <div class="filters">
+                        <button class="list-filter-btn active" data-filter="todos">
+                            Todos <span class="filter-count">4</span>
+                        </button>
+                        <button class="list-filter-btn" data-filter="em trânsito">
+                            Em Trânsito <span class="filter-count">2</span>
+                        </button>
+                        <button class="list-filter-btn" data-filter="parado">
+                            Parado <span class="filter-count">1</span>
+                        </button>
+                    </div>
+
+                    <div class="buses-list" id="busesList"></div>
+                </div>
+            </div>
+
+            <!-- Notificações Tab -->
+            <div class="tab-content" id="notificationsTab">
+                <div class="notifications-container">
+                    <div class="notifications-header">
+                        <h2>Notificações</h2>
+                        <div class="notifications-actions">
+                            <button class="notifications-action-btn" id="markAllRead">Marcar tudo</button>
+                            <button class="notifications-action-btn danger" id="clearAllNotifications">Limpar</button>
+                        </div>
+                    </div>
+
+                    <div class="notifications-list" id="notificationsList"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-button active" data-tab="mapTab">
+                <span class="nav-icon">🗺️</span>
+                <span class="nav-label">Mapa</span>
+            </button>
+            <button class="nav-button" data-tab="listTab">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Lista</span>
+            </button>
+            <button class="nav-button" data-tab="notificationsTab">
+                <span class="nav-icon">🔔</span>
+                <span class="nav-label">Notificações</span>
+            </button>
+        </nav>
+
+        <!-- Bus Detail Modal -->
+        <div class="modal" id="busDetailModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalBusName"></h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody"></div>
+                <div class="modal-footer">
+                    <button class="modal-button secondary" id="modalClose">Fechar</button>
+                    <button class="modal-button primary" id="modalContact">📞 Ligar para motorista</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner-circle"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
